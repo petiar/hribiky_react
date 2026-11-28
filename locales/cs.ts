@@ -68,6 +68,8 @@ export default {
         commentsTitle: 'Komentáře',
         commentBy: 'Přidal {{name}}, dne {{date}}.',
         navigateHint: 'Klepni pro navigaci',
+        navigateTitle: 'Navigovat v aplikaci',
+        navigateCancel: 'Zrušit',
         altitude: '{{value}} m n. m.',
         report: 'Nahlásit problém',
     },
