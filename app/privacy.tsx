@@ -21,7 +21,11 @@ export default function PrivacyScreen() {
         fetch(`${API_URL}/privacy/${lang}`, {
             headers: { 'Api-Key': API_KEY },
         })
-            .then(res => res.text())
+            .then(res => {
+                // Pri chybe by sa vo WebView zobrazil JSON chyby namiesto textu.
+                if (!res.ok) throw new Error(`HTTP ${res.status}`)
+                return res.text()
+            })
             .then(text => setContent(text))
             .catch(() => setError(true))
             .finally(() => setLoading(false))

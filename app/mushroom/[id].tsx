@@ -8,6 +8,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { Ionicons } from '@expo/vector-icons'
 import { LinearGradient } from 'expo-linear-gradient'
+import { thumbnailUrl } from '../../utils/photos'
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL!
 const API_KEY = process.env.EXPO_PUBLIC_API_KEY!
@@ -19,6 +20,7 @@ type Comment = {
     name: string
     description: string
     photos: string[]
+    photo_thumbnails?: string[]
     createdAt: string
 }
 
@@ -31,6 +33,7 @@ type Mushroom = {
     longitude: number
     altitude: number | null
     photos: string[]
+    photo_thumbnails?: string[]
     createdAt: string
     comments?: Comment[]
 }
@@ -52,10 +55,11 @@ export default function MushroomDetail() {
         setLightboxVisible(true)
     }
 
-    // Neschválený hríbik vráti 200 s telom [] a neexistujúci 404 s HTML – oboje berieme ako „nenájdené“.
+    // Neschválený hríbik vráti 200 s telom [] a neexistujúci 404 (JSON s code: not_found) – oboje berieme ako „nenájdené“.
+    // Bez lomky na konci — s ňou server odpovedal presmerovaním (request navyše).
     const loadMushroom = () => {
         setLoading(true)
-        fetch(`${API_URL}/mushrooms/${id}/`, {
+        fetch(`${API_URL}/mushrooms/${id}`, {
             headers: { 'Api-Key': API_KEY }
         })
             .then(async res => {
@@ -233,7 +237,7 @@ export default function MushroomDetail() {
                                 {comment.photos?.length > 0 && (
                                     <TouchableOpacity onPress={() => openLightbox(comment.photos, 0)} activeOpacity={0.9}>
                                         <Image
-                                            source={{ uri: comment.photos[0] }}
+                                            source={{ uri: thumbnailUrl(comment) }}
                                             style={styles.commentPhoto}
                                             resizeMode="cover"
                                         />

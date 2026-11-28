@@ -223,11 +223,14 @@ type PostResult = { ok: true } | { ok: false; permanent: boolean; error: string;
 //   - 422 chýbajúce pole / too_many_photos
 //   - 413 photo_too_large / request_too_large
 //   - 400 okrem photo_upload_failed (prerušený prenos fotky – ten skúšame znova)
-// Ostatné (401/403 kľúč alebo zablokovaná IP, 404, 5xx, sieť, timeout) skúšame znova.
+//   - 415 photo_unsupported_type (súbor nie je fotka)
+//   - 404 mushroom_not_found (hríbik, ku ktorému je komentár, neexistuje)
+// Ostatné (401/403 kľúč alebo zablokovaná IP, iné 404, 5xx, sieť, timeout) skúšame znova.
 const isPermanent = (status: number, code?: string) => {
     if (status >= 200 && status < 300) return true
     if (status === 400) return code !== 'photo_upload_failed'
-    return status === 413 || status === 422
+    if (status === 404) return code === 'mushroom_not_found'
+    return status === 413 || status === 415 || status === 422
 }
 
 const post = async (url: string, apiKey: string, body: FormData): Promise<PostResult> => {
