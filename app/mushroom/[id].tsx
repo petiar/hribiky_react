@@ -222,6 +222,17 @@ export default function MushroomDetail() {
                     </Text>
                     <Text style={styles.gpsBtnHint}>{t('detail.navigateHint')}</Text>
                 </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={styles.reportBtn}
+                    onPress={() => router.push({
+                        pathname: '/report',
+                        params: { id: mushroom.id, title: mushroom.title, latitude: mushroom.latitude, longitude: mushroom.longitude },
+                    })}
+                >
+                    <Ionicons name="flag-outline" size={16} color="#666" />
+                    <Text style={styles.reportBtnText}>{t('detail.report')}</Text>
+                </TouchableOpacity>
             </View>
 
             {/* Komentáre */}
@@ -381,6 +392,22 @@ const styles = StyleSheet.create({
         fontSize: 13,
         color: '#333',
         marginBottom: 4,
+    },
+    reportBtn: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 6,
+        marginTop: 12,
+        padding: 12,
+        borderRadius: 10,
+        borderWidth: 0.5,
+        borderColor: '#bbb',
+    },
+    reportBtnText: {
+        fontSize: 14,
+        color: '#666',
+        fontWeight: '500',
     },
     gpsBtnHint: {
         fontSize: 12,
