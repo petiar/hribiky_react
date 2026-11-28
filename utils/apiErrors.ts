@@ -9,6 +9,9 @@ const KNOWN_CODES = [
     'request_too_large',
     'photo_upload_failed',
     'too_many_photos',
+    'photo_unsupported_type',
+    'invalid_field',
+    'mushroom_not_found',
     'missing_field',
     'invalid_api_key',
 ] as const

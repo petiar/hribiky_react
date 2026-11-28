@@ -9,6 +9,7 @@ import { useTheme } from "../hooks/useTheme"
 import NetInfo from '@react-native-community/netinfo'
 import { useTranslation } from 'react-i18next'
 import { apiErrorMessage } from '../utils/apiErrors'
+import { thumbnailUrl } from '../utils/photos'
 import { subscribeQueue, getFailedItems, retryFailed, discardFailed, syncQueues, QueueStatus } from '../utils/offlineQueue'
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL!
@@ -29,6 +30,7 @@ type Mushroom = {
     latitude: number
     longitude: number
     photos: string[]
+    photo_thumbnails?: string[]
 }
 
 const pinIcon = require('../assets/mushroom.png')
@@ -83,7 +85,14 @@ export default function MapScreen() {
             fetch(`${API_URL}/mushrooms`, {
                 headers: { 'Api-Key': API_KEY }
             })
-                .then(res => res.json())
+                .then(async res => {
+                    // Chyba servera (403, 500…) príde ako JSON objekt, nie pole — bez kontroly
+                    // by mushrooms.map() pri vykreslení zhodil celú obrazovku.
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+                    const data = await res.json()
+                    if (!Array.isArray(data)) throw new Error('Unexpected response')
+                    return data as Mushroom[]
+                })
                 .then(data => {
                     console.log('Mushrooms count:', data.length)
                     setMushrooms(data)
@@ -158,7 +167,7 @@ export default function MapScreen() {
                             <View style={styles.callout}>
                                 {m.photos?.[0] && (
                                     <Image
-                                        source={{ uri: m.photos[0] }}
+                                        source={{ uri: thumbnailUrl(m) }}
                                         style={styles.calloutImage}
                                         resizeMode="cover"
                                     />

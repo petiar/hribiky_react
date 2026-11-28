@@ -53,8 +53,11 @@ export default function NearbyScreen() {
                     `${API_URL}/mushrooms/nearby?latitude=${latitude}&longitude=${longitude}`,
                     { headers: { 'Api-Key': API_KEY } }
                 )
+                // Chyba servera nie je to isté ako „v okolí nič nie je“ — skončí v catch nižšie
+                // (tiež presmeruje na pridanie, ale zaloguje sa).
+                if (!res.ok) throw new Error(`HTTP ${res.status}`)
                 const data = await res.json()
-                const list = data.hribiky ?? []
+                const list = Array.isArray(data?.hribiky) ? data.hribiky : []
 
                 if (list.length === 0) {
                     router.replace({
