@@ -66,6 +66,8 @@ export default {
         commentsTitle: 'Komentáre',
         commentBy: 'Pridal {{name}}, dňa {{date}}.',
         navigateHint: 'Ťukni pre navigáciu',
+        navigateTitle: 'Navigovať v aplikácii',
+        navigateCancel: 'Zrušiť',
         altitude: '{{value}} m n. m.',
         report: 'Nahlásiť problém',
     },

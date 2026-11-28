@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import {
     StyleSheet, View, Text, Image, ScrollView,
     ActivityIndicator, TouchableOpacity, Dimensions, Share,
-    Linking, ActionSheetIOS, Alert, Platform, Modal, StatusBar
+    Linking, ActionSheetIOS, Platform, Modal, StatusBar
 } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -121,23 +121,28 @@ export default function MushroomDetail() {
 
     const navigateTo = () => {
         const { latitude, longitude } = mushroom
-        const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`
-        const appleUrl = `maps://maps.apple.com/?daddr=${latitude},${longitude}`
-
-        if (Platform.OS === 'ios') {
-            ActionSheetIOS.showActionSheetWithOptions(
-                { options: ['Zrušiť', 'Google Maps', 'Apple Maps'], cancelButtonIndex: 0 },
-                index => {
-                    if (index === 1) Linking.openURL(googleUrl)
-                    if (index === 2) Linking.openURL(appleUrl)
-                }
-            )
-        } else {
-            Alert.alert('Navigácia', 'Vyber aplikáciu', [
-                { text: 'Google Maps', onPress: () => Linking.openURL(googleUrl) },
-                { text: 'Zrušiť', style: 'cancel' },
-            ])
+        if (Platform.OS === 'android') {
+            // geo: otvorí systémový výber zo všetkých nainštalovaných mapových appiek
+            // (Mapy.com, Google Maps, Waze, OsmAnd…), používateľ si môže zvoliť „Vždy“.
+            const label = encodeURIComponent(mushroom.title)
+            Linking.openURL(`geo:${latitude},${longitude}?q=${latitude},${longitude}(${label})`)
+                .catch(() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`))
+            return
         }
+
+        // iOS nemá systémový výber mapovej appky, ponúkame vlastný.
+        // Mapy.com: univerzálny odkaz (appka ak je nainštalovaná, inak web), súradnice lon,lat.
+        const apps = [
+            { name: 'Apple Maps', url: `maps://maps.apple.com/?daddr=${latitude},${longitude}` },
+            { name: 'Google Maps', url: `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}` },
+            { name: 'Mapy.com', url: `https://mapy.com/fnc/v1/route?end=${longitude},${latitude}&routeType=foot_hiking&mapset=outdoor` },
+        ]
+        ActionSheetIOS.showActionSheetWithOptions(
+            { title: t('detail.navigateTitle'), options: [t('detail.navigateCancel'), ...apps.map(a => a.name)], cancelButtonIndex: 0 },
+            index => {
+                if (index > 0) Linking.openURL(apps[index - 1].url)
+            }
+        )
     }
 
     return (

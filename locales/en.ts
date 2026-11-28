@@ -68,6 +68,8 @@ export default {
         commentsTitle: 'Comments',
         commentBy: 'Added by {{name}} on {{date}}.',
         navigateHint: 'Tap to navigate',
+        navigateTitle: 'Navigate with',
+        navigateCancel: 'Cancel',
         altitude: '{{value}} m a.s.l.',
         report: 'Report a problem',
     },
