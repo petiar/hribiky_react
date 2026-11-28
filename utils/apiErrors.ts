@@ -12,6 +12,13 @@ const KNOWN_CODES = [
     'photo_unsupported_type',
     'invalid_field',
     'mushroom_not_found',
+    'invalid_report_type',
+    'text_required',
+    'text_too_long',
+    'invalid_email',
+    'duplicate_target_required',
+    'invalid_duplicate_target',
+    'too_many_requests',
     'missing_field',
     'invalid_api_key',
 ] as const
