@@ -27,6 +27,9 @@ export default {
     ios: {
       supportsTablet: true,
       bundleIdentifier: "sk.hribiky.app",
+      // Universal Links: odkaz na hribiky.sk / .cz otvorí appku (súbor na webe:
+      // /.well-known/apple-app-site-association, hribiky/web AppLinksController).
+      associatedDomains: ["applinks:hribiky.sk", "applinks:hribiky.cz"],
       buildNumber: "4",
       infoPlist: {
         NSLocationWhenInUseUsageDescription: "Aplikácia používa vašu aktuálnu polohu na automatické zaznamenanie GPS súradníc turistického rozcestníka (hríbika), ktorý pridávate do databázy. Súradnice sa uložia spolu so záznamom a zobrazia sa ostatným turistom na mape.",
@@ -44,6 +47,21 @@ export default {
         backgroundColor: "#ffffff"
       },
       predictiveBackGestureEnabled: false,
+      // App Links: úvod, detail hríbika (/{id}) a leaderboard otvorí appka, zvyšok webu ostane
+      // v prehliadači. Overenie: /.well-known/assetlinks.json na webe (odtlačok certifikátu
+      // z Play Console). Preklad ciest na obrazovky: app/+native-intent.tsx.
+      intentFilters: [
+        {
+          action: "VIEW",
+          autoVerify: true,
+          data: ["hribiky.sk", "hribiky.cz"].flatMap(host => [
+            { scheme: "https", host, path: "/" },
+            { scheme: "https", host, path: "/leaderboard" },
+            { scheme: "https", host, pathAdvancedPattern: "/[0-9]+" },
+          ]),
+          category: ["BROWSABLE", "DEFAULT"],
+        },
+      ],
       permissions: [
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
