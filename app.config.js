@@ -30,7 +30,7 @@ export default {
       // Universal Links: odkaz na hribiky.sk / .cz otvorí appku (súbor na webe:
       // /.well-known/apple-app-site-association, hribiky/web AppLinksController).
       associatedDomains: ["applinks:hribiky.sk", "applinks:hribiky.cz"],
-      buildNumber: "4",
+      buildNumber: "5",
       infoPlist: {
         NSLocationWhenInUseUsageDescription: "Aplikácia používa vašu aktuálnu polohu na automatické zaznamenanie GPS súradníc turistického rozcestníka (hríbika), ktorý pridávate do databázy. Súradnice sa uložia spolu so záznamom a zobrazia sa ostatným turistom na mape.",
         NSCameraUsageDescription: "Aplikácia používa kameru na fotenie turistických rozcestníkov (hríbikov). Odfotené snímky môžete priložiť k novému záznamu alebo komentáru a zdieľať ich s ostatnými turistami v aplikácii.",
@@ -41,7 +41,7 @@ export default {
     },
     android: {
       package: "sk.hribiky.app",
-      versionCode: 5,
+      versionCode: 6,
       adaptiveIcon: {
         foregroundImage: "./assets/icon.png",
         backgroundColor: "#ffffff"
