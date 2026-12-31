@@ -33,6 +33,10 @@
         "appleId": "petiar@petiar.sk",
         "ascAppId": "6777217981",
         "appleTeamId": "A52VVRMSFD"
+      },
+      "android": {
+        "track": "alpha",
+        "releaseStatus": "completed"
       }
     }
   }
